@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cuestionario Universidades Hidalgo</title>
+
+  <style>
+    *{ box-sizing:border-box; }
+    body{
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:#f6f7fb;
+      margin:0;
+      color:#111827;
+    }
+    .wrap{max-width:980px;margin:36px auto;padding:0 16px}
+    .card{
+      background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08);
+      padding:22px;
+      overflow:hidden;
+    }
+    h1{font-size:20px;margin:0 0 6px}
+    p{margin:8px 0;color:#374151;line-height:1.35}
+    .badge{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#eef2ff;
+      color:#3730a3;
+      font-size:12px;
+      font-weight:700;
+      margin-top:6px;
+    }
+    .note{font-size:12px;color:#6b7280;margin-top:6px}
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:14px;
+      margin-top:16px;
+    }
+    @media(min-width:780px){
+      .grid{ grid-template-columns:1fr 1fr; }
+    }
+
+    label{display:block;font-weight:650;margin-bottom:6px;color:#111827}
+    input,select,textarea{
+      width:100%;
+      padding:10px 12px;
+      border:1px solid #d7dbe7;
+      border-radius:10px;
+      background:#fff;
+      font-size:14px;
+      min-width:0;
+    }
+    textarea{min-height:96px;resize:vertical}
+    .span{ grid-column:1/-1; }
+
+    .checkgrid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:10px;
+      margin-top:10px;
+    }
+    .checkitem{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border:1px solid #e5e7eb;
+      border-radius:12px;
+      background:#fafafa;
+      min-width:0;
+      cursor:pointer;
+    }
+    .checkitem input{
+      width:18px;height:18px;
+      margin:0;
+      flex:0 0 auto;
+    }
+    .checkitem span{
+      font-size:14px;
+      color:#111827;
+      line-height:1.2;
+      word-break:break-word;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+    button{
+      padding:10px 14px;border:0;border-radius:12px;
+      background:#111827;color:#fff;font-weight:800;cursor:pointer
+    }
+    button:disabled{opacity:.6;cursor:not-allowed}
+
+    .ok,.err{
+      display:none;margin-top:14px;padding:12px 14px;border-radius:12px;
+      grid-column:1/-1;
+    }
+    .ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+    .err{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239}
+
+    .privacy{
+      margin-top:18px;
+      padding-top:14px;
+      border-top:1px dashed #e5e7eb;
+    }
+    details{margin-top:10px}
+    summary{cursor:pointer;font-weight:700;color:#111827}
+    .small{font-size:12px;color:#374151;line-height:1.35}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Cuestionario de Preferencias Académicas (Hidalgo)</h1>
+      <p>
+        Este cuestionario es <b>exclusivo para alumnos de 3° y 5° semestre</b>.
+        Su finalidad es apoyar el proceso de <b>Orientación Educativa</b> y la planeación de actividades de ingreso a universidades <b>dentro del estado de Hidalgo</b>.
+      </p>
+      <span class="badge">Solo 3° y 5° semestre</span>
+
+      <form id="uiForm" class="grid" autocomplete="off">
+        <div>
+          <label for="semestre">Semestre *</label>
+          <select id="semestre" required>
+            <option value="" selected disabled>Selecciona…</option>
+            <option>3°</option>
+            <option>5°</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="grupo">Grupo *</label>
+          <input id="grupo" required placeholder="Ej. 3AVPRO, 5AMELEC…" />
+        </div>
+
+        <div>
+          <label for="turno">Turno *</label>
+          <select id="turno" required>
+            <option value="" selected disabled>Selecciona…</option>
+            <option>Matutino</option>
+            <option>Vespertino</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="especialidad">Especialidad / carrera técnica *</label>
+          <input id="especialidad" required placeholder="Ej. Administración, Arquitectura, Programación…" />
+        </div>
+
+        <div>
+          <label for="nombre">Nombre completo (opcional)</label>
+          <input id="nombre" placeholder="Nombre(s) y apellidos" />
+        </div>
+
+        <div>
+          <label for="control">Número de control (opcional)</label>
+          <input id="control" placeholder="Ej. 2531305179…" />
+        </div>
+
+        <div>
+          <label for="plan">Al terminar el bachillerato, planeo… *</label>
+          <select id="plan" required>
+            <option value="" selected disabled>Selecciona…</option>
+            <option>Entrar a la universidad</option>
+            <option>Trabajar y estudiar</option>
+            <option>Trabajar</option>
+            <option>Aún no decido</option>
+            <option>Otra</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="seguridad">¿Qué tan seguro/a estás? *</label>
+          <select id="seguridad" required>
+            <option value="" selected disabled>Selecciona…</option>
+            <option>Muy seguro/a</option>
+            <option>Seguro/a</option>
+            <option>Poco seguro/a</option>
+            <option>No estoy seguro/a</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="carrera">Carrera que te interesa estudiar *</label>
+          <input id="carrera" required placeholder="Ej. Enfermería, Derecho, Ing. Industrial…" />
+        </div>
+
+        <div>
+          <label for="area">Área de interés (si no estás seguro/a) *</label>
+          <select id="area" required>
+            <option value="" selected disabled>Selecciona…</option>
+            <option>Salud</option>
+            <option>Ingenierías / Tecnología</option>
+            <option>Arquitectura / Diseño</option>
+            <option>Administración / Negocios</option>
+            <option>Derecho / Ciencias sociales</option>
+            <option>Educación</option>
+            <option>Artes / Humanidades</option>
+            <option>Agropecuarias / Ambientales</option>
+            <option>Turismo / Gastronomía</option>
+            <option>Seguridad / Protección civil</option>
+            <option>Aún no sé</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="hidalgo">¿Quieres estudiar dentro de Hidalgo? *</label>
+          <select id="hidalgo" required>
+            <option value="" selected disabled>Selecciona…</option>
+            <option>Sí</option>
+            <option>No</option>
+            <option>Tal vez</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="ciudad">Ciudad/municipio donde te gustaría estudiar *</label>
+          <select id="ciudad" required>
+            <option value="" selected disabled>Selecciona…</option>
+            <option>Pachuca</option>
+            <option>Tulancingo</option>
+            <option>Tula</option>
+            <option>Huejutla</option>
+            <option>Ixmiquilpan</option>
+            <option>Cd. Sahagún / Tepeapulco</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <div class="span">
+          <label>Universidad(es) dentro de Hidalgo que te interesan (elige hasta 3) *</label>
+          <div class="checkgrid" id="uniGrid">
+            <label class="checkitem">
+              <input type="checkbox" class="uni" value="UAEH — Universidad Autónoma del Estado de Hidalgo">
+              <span><b>UAEH</b> — Universidad Autónoma del Estado de Hidalgo</span>
+            </label>
+
+            <label class="checkitem">
+              <input type="checkbox" class="uni" value="UPT — Universidad Politécnica de Tulancingo">
+              <span><b>UPT</b> — Universidad Politécnica de Tulancingo</span>
+            </label>
+
+            <label class="checkitem">
+              <input type="checkbox" class="uni" value="UPP — Universidad Politécnica de Pachuca">
+              <span><b>UPP</b> — Universidad Politécnica de Pachuca</span>
+            </label>
+
+            <label class="checkitem">
+              <input type="checkbox" class="uni" value="UPH — Universidad Politécnica de Huejutla">
+              <span><b>UPH</b> — Universidad Politécnica de Huejutla</span>
+            </label>
+
+            <label class="checkitem">
+              <input type="checkbox" class="uni" value="UTTT — Universidad Tecnológica Tula-Tepeji">
+              <span><b>UTTT</b> — Universidad Tecnológica Tula-Tepeji</span>
+            </label>
+
+            <label class="checkitem">
+              <input type="checkbox" class="uni" value="TecNM — Tecnológico Nacional de México (campus Hidalgo)">
+              <span><b>TecNM</b> — Tecnológico Nacional de México (campus Hidalgo)</span>
+            </label>
+
+            <label class="checkitem">
+              <input type="checkbox" class="uni" value="UPRIV — Universidad privada (Hidalgo)">
+              <span><b>UPRIV</b> — Universidad privada (Hidalgo)</span>
+            </label>
+          </div>
+          <p class="note">Máximo 3 opciones.</p>
+        </div>
+
+        <div>
+          <label for="primera">Primera opción (universidad) *</label>
+          <input id="primera" required placeholder="Ej. UPT, UAEH, UTTT…" />
+        </div>
+
+        <div>
+          <label for="examen">¿Qué examen crees que te pedirán? *</label>
+          <select id="examen" required>
+            <option value="" selected disabled>Selecciona…</option>
+            <option>EXANI-II (CENEVAL)</option>
+            <option>Otro</option>
+            <option>No sé</option>
+          </select>
+        </div>
+
+        <div class="span">
+          <label>¿Qué apoyos te interesan? (marca los que apliquen)</label>
+          <div class="checkgrid">
+            <label class="checkitem"><input type="checkbox" class="apoyo" value="Orientación vocacional"><span>Orientación vocacional</span></label>
+            <label class="checkitem"><input type="checkbox" class="apoyo" value="Info de universidades en Hidalgo"><span>Info de universidades en Hidalgo</span></label>
+            <label class="checkitem"><input type="checkbox" class="apoyo" value="Becas y apoyos"><span>Becas y apoyos</span></label>
+            <label class="checkitem"><input type="checkbox" class="apoyo" value="Trámites de admisión"><span>Trámites de admisión</span></label>
+            <label class="checkitem"><input type="checkbox" class="apoyo" value="Guía / simulador de examen"><span>Guía / simulador de examen</span></label>
+            <label class="checkitem"><input type="checkbox" class="apoyo" value="Hábitos de estudio"><span>Hábitos de estudio</span></label>
+            <label class="checkitem"><input type="checkbox" class="apoyo" value="Visitas / ferias universitarias"><span>Visitas / ferias universitarias</span></label>
+          </div>
+        </div>
+
+        <div>
+          <label for="internet">¿Tienes internet en casa? *</label>
+          <select id="internet" required>
+            <option value="" selected disabled>Selecciona…</option>
+            <option>Sí</option>
+            <option>No</option>
+            <option>A veces</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="comentarios">Comentarios (opcional)</label>
+          <textarea id="comentarios" placeholder="Dudas, comentarios, algo que debamos considerar…"></textarea>
+        </div>
+
+        <div class="span privacy">
+          <label class="checkitem" style="background:#fff;border-style:dashed">
+            <input type="checkbox" id="privOk" required />
+            <span>Leí y acepto el aviso de privacidad y el uso de datos con fines de orientación educativa.</span>
+          </label>
+
+          <details>
+            <summary>Aviso de privacidad (simplificado)</summary>
+            <div class="small">
+              <p>
+                Los datos recabados en este cuestionario serán utilizados <b>únicamente</b> para fines de
+                <b>orientación educativa</b>, análisis de preferencias académicas y planeación de actividades
+                relacionadas con el ingreso a instituciones de educación superior dentro del estado de Hidalgo.
+              </p>
+              <p>
+                La información se tratará conforme a la normativa aplicable en materia de protección de datos personales.
+                No se utilizará con fines comerciales ni se compartirá con terceros ajenos al proceso educativo,
+                salvo requerimiento de autoridad competente.
+              </p>
+              <p class="note">
+                Si tienes dudas sobre el tratamiento de tu información, puedes solicitar orientación en el área correspondiente del plantel.
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <div class="actions span">
+          <button id="btn" type="submit">Enviar</button>
+        </div>
+
+        <div id="ok" class="ok">✅ Listo. Tu respuesta fue enviada. Gracias.</div>
+        <div id="err" class="err">❌ No se pudo enviar. Revisa el endpoint del Apps Script.</div>
+      </form>
+    </div>
+  </div>
+
+<script>
+  // ======== CONFIGURACIÓN ========
+  // Pega aquí la URL del Web App (termina en /exec)
+  const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbw4Q6WOQyu0lHu1pusnvhgOJE31NHKDQ8zW9YTeOzFr_nyoQ49wRYZCGPCA4v-ECYn4/exec";
+  // Debe coincidir con SECRET_TOKEN en Apps Script
+  const TOKEN = "CBTIS179_2025";
+  // ===============================
+
+  const $ = (id) => document.getElementById(id);
+
+  // Limitar universidades a 3
+  const uniChecks = [...document.querySelectorAll(".uni")];
+  uniChecks.forEach(ch => ch.addEventListener("change", () => {
+    const checked = uniChecks.filter(x => x.checked);
+    if (checked.length > 3) ch.checked = false;
+  }));
+
+  $("uiForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("ok").style.display = "none";
+    $("err").style.display = "none";
+    $("btn").disabled = true;
+
+    const sem = $("semestre").value;
+    if (sem !== "3°" && sem !== "5°") {
+      $("err").textContent = "❌ Este cuestionario es exclusivo para 3° y 5° semestre.";
+      $("err").style.display = "block";
+      $("btn").disabled = false;
+      return;
+    }
+
+    const universidades = [...document.querySelectorAll(".uni:checked")].map(x => x.value);
+    const apoyos = [...document.querySelectorAll(".apoyo:checked")].map(x => x.value);
+
+    // Enviar como URLSearchParams para Apps Script
+    const params = new URLSearchParams();
+    params.append("token", TOKEN);
+
+    params.append("semestre", sem);
+    params.append("grupo", $("grupo").value);
+    params.append("turno", $("turno").value);
+    params.append("especialidad", $("especialidad").value);
+    params.append("nombre", $("nombre").value || "");
+    params.append("control", $("control").value || "");
+    params.append("plan", $("plan").value);
+    params.append("seguridad", $("seguridad").value);
+    params.append("carrera", $("carrera").value);
+    params.append("area", $("area").value);
+    params.append("hidalgo", $("hidalgo").value);
+    params.append("ciudad", $("ciudad").value);
+    params.append("primera", $("primera").value);
+    params.append("examen", $("examen").value);
+    params.append("internet", $("internet").value);
+    params.append("comentarios", $("comentarios").value || "");
+
+    universidades.forEach(v => params.append("universidades", v));
+    apoyos.forEach(v => params.append("apoyos", v));
+
+    try {
+      const res = await fetch(SHEET_ENDPOINT, { method: "POST", body: params });
+      const data = await res.json();
+
+      if (data.ok) {
+        $("ok").style.display = "block";
+        e.target.reset();
+      } else {
+        $("err").textContent = "❌ " + (data.error || "No se pudo guardar.");
+        $("err").style.display = "block";
+      }
+    } catch (error) {
+      $("err").textContent = "❌ No se pudo conectar con el servidor de registro (Apps Script).";
+      $("err").style.display = "block";
+    } finally {
+      $("btn").disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
